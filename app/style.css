@@ -1,0 +1,649 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f5f6;
+  color: #142b43;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+}
+main {
+  max-width: 560px;
+  margin: auto;
+  padding: 20px 18px 110px;
+}
+header,
+footer,
+article,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  font-size: 29px;
+  letter-spacing: -1.5px;
+  font-weight: 900;
+  margin-bottom: 24px;
+}
+header span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header small {
+  font: bold 12px Arial;
+  letter-spacing: 1px;
+  background: white;
+  border: 1px solid #dce1e7;
+  padding: 8px 13px;
+  border-radius: 30px;
+}
+section,
+form,
+details {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  margin: 14px 0;
+  border: 1px solid #dfe5ea;
+}
+form form,
+section form {
+  padding: 0;
+  border: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 12px;
+}
+h1 {
+  font-size: 32px;
+  line-height: 1.13;
+  letter-spacing: -1px;
+}
+h2 {
+  letter-spacing: -0.6px;
+}
+p,
+small {
+  color: #51657a;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 16px 0;
+}
+input,
+select,
+button,
+a {
+  font: inherit;
+  padding: 14px;
+  border-radius: 12px;
+  max-width: 100%;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  border: 1px solid #ccd5df;
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 400;
+  color: inherit;
+  background: #fafbfc;
+}
+input[type="checkbox"] {
+  display: inline;
+  width: 21px;
+  height: 21px;
+  vertical-align: middle;
+  margin: 0 8px 0 0;
+  accent-color: #142b43;
+}
+button,
+a {
+  display: block;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  border: none;
+  background: #ffca42;
+  color: #10283f;
+  font-weight: bold;
+  margin: 10px 0;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.6;
+}
+article > * {
+  flex: 1;
+  min-width: 0;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  background: white;
+  max-width: 560px;
+  width: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 -3px 20px #132e4510;
+  padding: 6px 10px max(6px, env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+}
+nav button,
+.soft,
+footer button {
+  background: #edf2f6;
+  font-size: 14px;
+}
+nav button {
+  padding: 12px 2px;
+  background: white;
+  margin: 0;
+}
+strong {
+  color: #ffca42;
+}
+.danger {
+  background: #ffe9e6;
+  color: #ae271c;
+}
+.note {
+  background: #fff2cc;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+img {
+  width: 100%;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+code {
+  overflow-wrap: anywhere;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #dee5eb;
+  margin: 20px 0;
+}
+footer button {
+  width: auto;
+}
+footer a {
+  width: auto;
+  font-size: 14px;
+}
+output {
+  display: block;
+  position: sticky;
+  top: 6px;
+  z-index: 3;
+  padding: 14px;
+  background: #142b43;
+  color: white;
+  border-radius: 12px;
+}
+html {
+  scroll-padding-bottom: 100px;
+}
+main[aria-busy="true"] :is(button, nav) {
+  pointer-events: none;
+}
+main {
+  overflow-wrap: anywhere;
+  padding-top: max(14px, env(safe-area-inset-top));
+}
+nav button {
+  min-height: 48px;
+}
+@media (max-width: 480px) {
+  header {
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  section,
+  form,
+  details {
+    padding: 16px;
+  }
+  label {
+    margin: 10px 0;
+  }
+  input,
+  select {
+    padding: 10px;
+    min-height: 46px;
+  }
+  input[type="checkbox"] {
+    min-height: 0;
+  }
+  label:has(input[type="checkbox"]) {
+    padding: 7px 0;
+  }
+  article label {
+    margin: 0;
+  }
+}
+@media (max-width: 365px) {
+  main {
+    padding-inline: 12px;
+  }
+  article {
+    display: block;
+  }
+  article label {
+    margin: 10px 0;
+  }
+  nav {
+    gap: 2px;
+    padding-inline: 5px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  main:has([name="flight"]) > p {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  main:has([name="flight"]) h1 {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  form:has([name="flight"]) {
+    margin-top: 8px;
+    padding: 10px 14px;
+  }
+  form:has([name="flight"]) label {
+    margin: 5px 0;
+  }
+  form:has([name="flight"]) input,
+  form:has([name="flight"]) select {
+    margin-top: 2px;
+  }
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f2f5f8;
+}
+header span {
+  font-size: 30px;
+  letter-spacing: -1.65px;
+  gap: 6px;
+}
+header small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+header small svg {
+  transform: rotate(42deg);
+}
+body:has(.welcome) {
+  background: linear-gradient(#142b43 0 360px, #f2f5f8 360px);
+}
+.welcome {
+  padding: 26px 22px 40px;
+  max-width: 490px;
+}
+.welcome header {
+  color: #fff;
+  margin-bottom: 0;
+}
+.welcome header small {
+  background: #ffffff0b;
+  border-color: #ffffff38;
+  color: white;
+}
+.welcome header small svg {
+  color: #ffca42;
+}
+.intro {
+  padding: 42px 2px 12px;
+  color: white;
+}
+.intro h1 {
+  font-size: clamp(38px, 11vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -1.9px;
+  font-weight: 750;
+  margin-bottom: 16px;
+}
+.intro p {
+  color: #dae4ee;
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 335px;
+}
+.welcome form {
+  padding: 24px;
+  border: 0;
+  border-radius: 22px;
+  box-shadow:
+    0 10px 32px #122d4812,
+    0 2px 4px #122d4808;
+}
+.welcome h2 {
+  font-size: 23px;
+  margin-bottom: 16px;
+}
+.welcome label {
+  margin: 14px 0;
+}
+.welcome input {
+  min-height: 52px;
+  background: white;
+}
+.welcome form button {
+  margin: 18px 0 0;
+}
+.welcome form .note {
+  border-top: 1px dashed #cad4df;
+  border-radius: 0;
+  padding: 16px 0 0;
+  margin: 20px 0 0;
+  color: #526478;
+  background: none;
+  font-size: 13px;
+  text-align: center;
+}
+.welcome details {
+  background: none;
+  border: 0;
+  padding: 10px 4px;
+  font-size: 14px;
+  color: #465e76;
+}
+.welcome summary {
+  padding: 6px 0;
+}
+.welcome output {
+  background: #ffedbb;
+  color: #142b43;
+  margin-top: 12px;
+}
+.welcome header + form {
+  margin-top: 40px;
+}
+input:focus,
+select:focus {
+  outline: 2px solid #142b43;
+  outline-offset: 1px;
+}
+nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  padding: 4px;
+  color: #56697b;
+}
+nav .on {
+  color: white;
+  background: #142b43;
+}
+nav .on svg {
+  color: #ffca42;
+}
+@media (max-width: 365px), (max-height: 700px) {
+  .welcome {
+    padding: 16px;
+  }
+  .intro {
+    padding: 22px 0 2px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .welcome form {
+    padding: 18px;
+  }
+}
+@media (min-width: 760px) {
+  body:has(.welcome) {
+    background: #142b43;
+  }
+  .welcome {
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 60px;
+    align-content: center;
+    min-height: 100svh;
+  }
+  .welcome header {
+    grid-column: 1/-1;
+    margin-bottom: 56px;
+  }
+  .welcome .intro {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    padding: 0;
+  }
+  .welcome .intro h1 {
+    font-size: clamp(44px, 5.5vw, 62px);
+  }
+  .welcome form {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    padding: 30px;
+  }
+  .welcome details {
+    grid-column: 2;
+    color: white;
+  }
+  .welcome details p {
+    color: #dae4ee;
+  }
+  .welcome output {
+    grid-column: 1/-1;
+    grid-row: 3;
+    position: static;
+  }
+  .welcome:not(:has(.intro)) form,
+  .welcome:not(:has(.intro)) details {
+    grid-column: 1/-1;
+    max-width: 440px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+body:has(.welcome) {
+  min-height: 100dvh;
+  background-repeat: no-repeat;
+}
+.intro strong {
+  font-weight: inherit;
+}
+.welcome form .note {
+  text-wrap: balance;
+}
+.demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+  background: #0a1826;
+  box-shadow: 0 5px 18px #07182822;
+}
+.welcome:has(.intro) {
+  padding-top: 16px;
+}
+.welcome .intro {
+  padding: 18px 0 0;
+}
+.welcome .intro h1 {
+  margin-bottom: 8px;
+}
+.welcome .intro p {
+  margin-bottom: 14px;
+}
+@media (max-width: 759px) {
+  .welcome:has(.intro) form {
+    padding: 18px 20px;
+  }
+  .welcome:has(.intro) h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .welcome:has(.intro) label {
+    margin: 6px 0;
+  }
+  .welcome:has(.intro) form button {
+    margin-top: 12px;
+  }
+  .welcome:has(.intro) form .note {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+}
+@media (max-height: 700px) and (max-width: 759px) {
+  .welcome .intro h1 {
+    font-size: clamp(24px, 6.5vw, 32px);
+    letter-spacing: -1px;
+  }
+  .intro br {
+    display: none;
+  }
+  .intro strong:before {
+    content: " ";
+  }
+  .welcome .intro p {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .welcome .demo {
+    max-width: 300px;
+    margin: auto;
+  }
+  .welcome:has(.intro) form {
+    padding: 12px 16px;
+  }
+}
+@media (min-width: 760px) {
+  .welcome:has(.intro) header {
+    margin-bottom: 12px;
+  }
+  .welcome:has(.intro) form {
+    align-self: center;
+  }
+  .welcome:has(.intro) details {
+    grid-row: 3;
+  }
+  .welcome:has(.intro) output {
+    grid-row: 4;
+  }
+}
+.entry-actions,
+.tour-tools {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.welcome form .entry-actions > * {
+  margin: 12px 0 0;
+  padding: 13px 4px;
+  min-width: 0;
+  flex: 1;
+  font-size: clamp(14px, 4vw, 16px);
+}
+.entry-actions a {
+  background: #edf2f6;
+  border: 1px solid #cad5e1;
+}
+.tour {
+  padding-bottom: 32px;
+}
+.tour header {
+  margin-bottom: 12px;
+}
+.demo-label {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #ffdf87;
+  padding: 10px 6px;
+  border-radius: 10px;
+  font-size: clamp(13px, 3.7vw, 15px);
+  font-weight: 700;
+  text-align: center;
+}
+.tour-tools {
+  justify-content: space-between;
+}
+.tour-tools > * {
+  width: auto;
+  background: none;
+  margin: 0;
+  padding: 12px 4px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tour ol {
+  display: flex;
+  gap: 5px;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 24px;
+}
+.tour li {
+  flex: 1;
+  border-top: 4px solid #d3dde7;
+  padding-top: 6px;
+  font-size: 13px;
+  color: #54677e;
+}
+.tour li.done {
+  border-color: #ffca42;
+}
+.tour li[aria-current] {
+  border-color: #142b43;
+  font-weight: 700;
+  color: #142b43;
+}
+.tour h1 {
+  font-size: 28px;
+}
+.tour section h1 {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.18em;
+  margin-bottom: 0;
+}
+.limits h2 {
+  font-size: 18px;
+}
+.limits p {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.sample-chat summary {
+  padding: 6px 0;
+}
+.sample-chat button[aria-pressed="true"] {
+  background: #142b43;
+  color: white;
+}

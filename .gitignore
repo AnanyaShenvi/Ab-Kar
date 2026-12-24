@@ -1,0 +1,23 @@
+node_modules
+.next
+.env*
+*.tsbuildinfo
+next-env.d.ts
+*.log
+
+.next-test
+.next-local
+.next-phase2*
+
+# Local signing material, generated files and scratch snippets
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+local.properties
+*.part
+apps/mobile/ios/Pods/
+apps/mobile/ios/.symlinks/
+apps/mobile/android/.gradle/
+apps/mobile/.flutter-plugins

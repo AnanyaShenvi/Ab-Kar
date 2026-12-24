@@ -1,0 +1,28 @@
+-- Phase 2 baseline. Apply once as migration owner, never with app credentials.
+begin;
+create schema cab;
+revoke all on schema cab from public;
+set local search_path=cab,pg_catalog;
+create table environment(singleton boolean primary key default true check(singleton),stage text not null check(stage in ('live','test','local')));
+insert into environment(stage) values ('live');
+create table users(id uuid primary key default gen_random_uuid(), phone text unique not null check(phone ~ '^[6-9][0-9]{9}$'), name text not null check(length(name) between 1 and 50), woman boolean not null default false, domain text, notice text);
+create table admins(uid uuid primary key references users on delete cascade);
+create table sessions(digest text primary key,uid uuid not null references users on delete cascade,expires bigint not null);
+create index on sessions(uid);
+create table challenges(subject text primary key,digest text not null,created bigint not null,tries int not null default 0 check(tries between 0 and 5),domain text);
+create table areas(id text primary key,km double precision not null check(km>0 and km<500));
+create table distances(origin text references areas,destination text references areas,km double precision not null check(km>0 and km<500),primary key(origin,destination),check(origin<>destination));
+create table trips(uid uuid primary key references users on delete cascade,flight text not null,arrival bigint not null,area text not null references areas,bags smallint not null check(bags between 0 and 4),women boolean not null,driver boolean not null,domain text,verified boolean not null default false);
+create index on trips(arrival);
+create table uploads(uid uuid primary key references trips on delete cascade,photo text not null,ticket text not null,woman boolean not null);
+create table proposals(id uuid primary key default gen_random_uuid(),signature text unique not null);
+create table consents(proposal uuid references proposals on delete cascade,uid uuid references trips on delete cascade,accepted boolean not null default false,primary key(proposal,uid));
+create index on consents(uid);
+create table rides(id uuid primary key default gen_random_uuid(),point int not null,pin text not null,started boolean not null default false);
+create table members(ride uuid not null references rides on delete cascade,uid uuid primary key references trips,seat smallint not null check(seat between 1 and 3),km double precision not null check(km>0),confirmed boolean not null default false,home boolean not null default false,link text unique,expires bigint,unique(ride,seat),unique(ride,uid));
+create table fares(ride uuid primary key references rides on delete cascade,payer uuid not null,upi text not null,amount integer not null check(amount>0),foreign key(ride,payer) references members(ride,uid) on delete cascade);
+create table shares(ride uuid references fares on delete cascade,uid uuid,amount integer not null check(amount>=0),primary key(ride,uid),foreign key(ride,uid) references members(ride,uid) on delete cascade);
+create table reports(id uuid primary key default gen_random_uuid(),sender uuid not null references users on delete cascade,target uuid not null references users on delete cascade,reason text not null check(length(reason) between 1 and 500),check(sender<>target));
+create table blocks(sender uuid references users on delete cascade,target uuid references users on delete cascade,primary key(sender,target),check(sender<>target));
+revoke all on all tables in schema cab from public;
+commit;
